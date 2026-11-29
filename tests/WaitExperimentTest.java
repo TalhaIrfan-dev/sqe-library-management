@@ -14,9 +14,15 @@ class WaitExperimentTest extends ApiTestBase {
     @BeforeEach
     void setUp() {
         ChromeOptions options = new ChromeOptions();
+
+        // Headless Chrome configuration for GitHub Actions.
+        options.addArguments("--headless=new");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
         options.addArguments("--window-size=1280,900");
 
         driver = new ChromeDriver(options);
+
         page = new CatalogPage(driver);
         page.open("http://localhost:" + port + "/");
     }
@@ -49,7 +55,7 @@ class WaitExperimentTest extends ApiTestBase {
 
             page.borrowBook(isbn);
 
-            // Wait until the available copies become zero.
+            // Wait until available copies become zero.
             page.waitForAvailableCopies(isbn, 0);
 
             explicitWaitPasses++;
@@ -75,7 +81,7 @@ class WaitExperimentTest extends ApiTestBase {
             // Fixed delay of 200 milliseconds.
             Thread.sleep(200);
 
-            // Read the currently displayed copies without waiting.
+            // Read current displayed copies without waiting for the update.
             int displayedCopies = page.getAvailableCopiesDisplay(isbn);
 
             boolean passed = displayedCopies == 0;
@@ -90,7 +96,7 @@ class WaitExperimentTest extends ApiTestBase {
                     " (displayed copies: " + displayedCopies + ")"
             );
 
-            // Allow the borrow request to finish before the next run.
+            // Wait for the request to finish before the next run.
             page.waitForAvailableCopies(isbn, 0);
         }
 

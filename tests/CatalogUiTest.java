@@ -1,7 +1,4 @@
 
-import LibrarySystem.BookManager;
-import LibrarySystem.MemberManager;
-
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -22,11 +19,11 @@ class CatalogUiTest extends ApiTestBase {
 
         ChromeOptions options = new ChromeOptions();
 
+        // Headless Chrome configuration for local and GitHub Actions testing.
+        options.addArguments("--headless=new");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
         options.addArguments("--window-size=1920,1080");
-
-        if (Boolean.getBoolean("ui.headless")) {
-            options.addArguments("--headless=new");
-        }
 
         driver = new ChromeDriver(options);
 

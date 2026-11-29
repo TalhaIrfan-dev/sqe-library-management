@@ -129,8 +129,21 @@ public class LibraryController {
         }
 
         try {
+            // Lab 13: Simulate 1-second delay for the Selenium waits experiment.
+            if (Boolean.getBoolean("lab13.borrowDelay")) {
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    throw new IllegalStateException(
+                            "Borrow request interrupted", e
+                    );
+                }
+            }
+
             MemberManager.borrowBook(id, isbn);
-        } catch (IllegalArgumentException e) {
+
+        }  catch (IllegalArgumentException e) {
             throw new ApiException(
                     HttpStatus.BAD_REQUEST,
                     e.getMessage()

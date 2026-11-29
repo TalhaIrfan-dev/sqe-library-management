@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraryHub - Book Catalog</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>LibraryHub</h1>
+            <p>Manage your library catalog</p>
+        </header>
+
+        <section class="panel">
+            <h2>Add a New Book</h2>
+
+            <form id="book-form">
+                <div class="form-grid">
+                    <div>
+                        <label for="title-input">Book Title</label>
+                        <input id="title-input" type="text"
+                               placeholder="Enter book title">
+                    </div>
+
+                    <div>
+                        <label for="isbn-input">ISBN</label>
+                        <input id="isbn-input" type="text"
+                               placeholder="13-digit ISBN">
+                    </div>
+
+                    <div>
+                        <label for="author-input">Author</label>
+                        <input id="author-input" type="text"
+                               placeholder="Enter author name">
+                    </div>
+
+                    <div>
+                        <label for="copies-input">Copies</label>
+                        <input id="copies-input" type="number"
+                               min="1" placeholder="Number of copies">
+                    </div>
+                </div>
+
+                <button id="add-btn" type="submit">Add Book</button>
+            </form>
+
+            <p id="message" role="alert" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Book Catalog</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>ISBN</th>
+                            <th>Author</th>
+                            <th>Available Copies</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="catalog-body">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/catalog.js"></script>
+</body>
+</html>
